@@ -1,0 +1,17 @@
+{
+ "bot": "A Trend v1 (TSMOM 20/60/120 + vol targeting)",
+ "paper_start": "2026-12-22",
+ "start_i": 719,
+ "last_run_utc": "2026-12-23 00:15",
+ "last_candle": "2026-12-22",
+ "capital": 10000.0,
+ "equity": 10000.0,
+ "pnl_since_start_usd": 0.0,
+ "cash": 9485.97,
+ "positions": {
+  "LTC": 512.45
+ },
+ "trades_total": 1,
+ "trades_since_paper_start": 1,
+ "costs_total_usd": 1.59
+}
