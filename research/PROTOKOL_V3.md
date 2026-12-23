@@ -24,3 +24,13 @@
 4. przewaga zostaje przy koszcie 0,15% na stronę i przy opóźnieniu o kolejną sesję.
 
 Raportujemy wynik niezależnie od tego, jaki będzie. Parametrów po policzeniu nie zmieniamy.
+
+---
+
+## Aneks (spisany po wyniku głównym, przed policzeniem tego wariantu)
+
+Wynik główny spełnił kryteria 1-3, ale nie 4: przy koszcie 0,15% przewaga znika, a po podatku Sharpe jest niższy niż u rywala. Powodem jest około 395 drobnych transakcji rocznie.
+
+**Jedna próba eksploracyjna:** te same reguły, ale decyzja tylko na pierwszej sesji miesiąca, jak w klasycznych opisach podążania za trendem. Innych częstotliwości nie sprawdzamy. To druga próba na tych samych danych, więc jej wynik jest słabszym dowodem niż główny.
+
+**Dodatkowa kontrola dla obu wariantów:** krypto dopiero od 2014 i od 2018 roku, bo zyski BTC z lat 2010-2013 były w praktyce nieosiągalne.
