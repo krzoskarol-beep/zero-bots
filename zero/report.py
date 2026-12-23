@@ -31,6 +31,10 @@ def mix(weights):
     return text or "gotówka"
 
 
+def after(bot):
+    return bot.get("after_tax", bot["equity"])
+
+
 def status(state, equity, trades):
     ran = {n: b for n, b in state["bots"].items() if n in BOTS}
     out = ["# Status testu na papierze", "",
@@ -41,12 +45,12 @@ def status(state, equity, trades):
             "|---|--:|--:|--:|--:|--:|---|"]
     for name, s in sorted(ran.items(), key=lambda x: -x[1]["equity"]):
         n = sum(t["bot"] == name for t in trades)
-        out.append(f"| {BOTS[name]['opis']} | {pct(s['equity'] / CAPITAL - 1)} | {pct(s['after_tax'] / CAPITAL - 1)} "
+        out.append(f"| {BOTS[name]['opis']} | {pct(s['equity'] / CAPITAL - 1)} | {pct(after(s) / CAPITAL - 1)} "
                    f"| {pct(drawdown(values(equity, name)))} | {usd(s['equity'])} | {n} | {mix(s['weights'])} |")
     out += ["", "## Pojedynki", ""]
     for bot, rival in DUELS:
         if bot in ran and rival in ran:
-            gap = (ran[bot]["after_tax"] - ran[rival]["after_tax"]) / CAPITAL
+            gap = (after(ran[bot]) - after(ran[rival])) / CAPITAL
             dd = [drawdown(values(equity, n)) for n in (bot, rival)]
             out.append(f"- **{BOTS[bot]['opis']}** kontra **{BOTS[rival]['opis']}**: różnica po podatku {pct(gap)}, "
                        f"największy spadek {pct(dd[0])} wobec {pct(dd[1])}.")

@@ -309,3 +309,22 @@ def test_bot_asks_for_new_holiday_list(world):
     root, api = world
     api.now = dt.datetime(2027, 12, 2, 15, 7, tzinfo=UTC)
     assert any("świąt" in x for x in paper.step(api.now, root, api)["problems"])
+
+
+def test_state_from_previous_version_is_accepted(world):
+    """v2 nie zapisywała per bot daty, miesiąca ani wyniku po podatku."""
+    root, api = world
+    go(root, api, 3)
+    path = os.path.join(root, "paper", "state.json")
+    with open(path) as f:
+        state = json.load(f)
+    for b in state["bots"].values():
+        for k in ("last_day", "month", "after_tax", "start"):
+            del b[k]
+    with open(path, "w") as f:
+        json.dump(state, f)
+    good = api.quote
+    api.quote = lambda a: (1.0, 1e6) if a == "LTC" else good(a)
+    api.now += dt.timedelta(days=1)
+    out = paper.step(api.now, root, api)
+    assert len(table(root, "equity.csv")) == 4 and out["bots"]["koszyk_5"]["last_day"] == "2026-12-26"
