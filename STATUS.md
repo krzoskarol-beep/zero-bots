@@ -2,8 +2,6 @@
 
 Start: **2026-12-23** · ostatni przebieg: **2026-12-23** · dni: **1**
 
-> **Uwaga, część botów jest dziś wstrzymana:** LTC: RuntimeError: Kraken: ['EQuery:Unknown asset pair']
-
 | Bot | Wynik | Po podatku* | Największy spadek | Kapitał USD | Transakcje | Teraz trzyma |
 |---|--:|--:|--:|--:|--:|---|
 | Stały koszyk 5 rynków, 60% | +0,0% | +0,0% | +0,0% | 10 000 | 0 | gotówka |
@@ -12,6 +10,7 @@ Start: **2026-12-23** · ostatni przebieg: **2026-12-23** · dni: **1**
 | Trend BTC i ETH, ETF | +0,0% | +0,0% | +0,0% | 10 000 | 0 | gotówka |
 | Trend BTC i ETH, Kraken | +0,0% | +0,0% | +0,0% | 10 000 | 0 | gotówka |
 | Kup i trzymaj BTC i ETH | +0,0% | +0,0% | +0,0% | 10 000 | 0 | gotówka |
+| Stary bot A v1, 8 monet | +0,0% | +0,0% | +0,0% | 9 996 | 1 | LTC 5% |
 
 ## Pojedynki
 
