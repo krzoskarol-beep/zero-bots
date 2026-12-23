@@ -1,0 +1,178 @@
+
+## Osiem rynków (hipoteza główna)
+bot, całość                        CAGR   +14.7%  Sharpe  1.34  DD  -15.3%  zmienność    9%  ekspoz.  56%  transakcji/rok  395
+rywal, całość                      CAGR   +15.4%  Sharpe  1.18  DD  -22.9%  zmienność   11%  ekspoz.  54%  transakcji/rok    9
+bot, 2007-2016                     CAGR   +13.4%  Sharpe  1.47  DD   -9.4%  zmienność    8%  ekspoz.  56%  transakcji/rok  372
+rywal, 2007-2016                   CAGR   +13.5%  Sharpe  1.18  DD  -22.9%  zmienność   11%  ekspoz.  55%  transakcji/rok   10
+bot, 2017-2026                     CAGR   +16.0%  Sharpe  1.24  DD  -15.3%  zmienność   10%  ekspoz.  56%  transakcji/rok  418
+rywal, 2017-2026                   CAGR   +17.2%  Sharpe  1.17  DD  -21.4%  zmienność   12%  ekspoz.  53%  transakcji/rok   10
+bot, koszt 0,15%                   CAGR   +13.1%  Sharpe  1.18  DD  -16.5%  zmienność    9%  ekspoz.  56%  transakcji/rok  395
+rywal, koszt 0,15%                 CAGR   +15.3%  Sharpe  1.18  DD  -23.0%  zmienność   11%  ekspoz.  54%  transakcji/rok    9
+bot, sesję później                 CAGR   +14.8%  Sharpe  1.33  DD  -15.4%  zmienność   10%  ekspoz.  56%  transakcji/rok  396
+rywal, sesję później               CAGR   +15.4%  Sharpe  1.18  DD  -22.9%  zmienność   11%  ekspoz.  54%  transakcji/rok   10
+bot, po podatku                    CAGR   +11.1%  Sharpe  0.91  DD  -22.5%  zmienność   10%  ekspoz.  56%  transakcji/rok  395
+rywal, po podatku                  CAGR   +12.5%  Sharpe  0.95  DD  -26.0%  zmienność   12%  ekspoz.  54%  transakcji/rok   10
+
+średnie udziały: {'SPY': 0.094, 'EFA': 0.081, 'IEF': 0.072, 'GLD': 0.083, 'DBC': 0.074, 'VNQ': 0.079, 'BTC': 0.049, 'ETH': 0.025}
+
+Rok po roku: bot / rywal
+2007   +8.1%   +8.9%
+2008   +1.8%  -10.4%
+2009  +11.3%  +12.7%
+2010   +9.0%  +10.0%
+2011  +19.3%  +30.2%
+2012  +18.4%  +18.6%
+2013  +64.5%  +59.9%
+2014   +0.9%   -3.7%
+2015   -0.4%   +2.1%
+2016  +12.8%  +20.4%
+2017  +82.0%  +97.8%
+2018   -7.0%  -15.0%
+2019  +15.4%  +16.8%
+2020  +32.1%  +40.3%
+2021  +24.4%  +31.3%
+2022   -8.6%  -12.0%
+2023  +17.3%  +20.0%
+2024  +15.3%  +17.4%
+2025   +9.7%  +11.3%
+2026   +2.0%   -1.4%
+korelacja z SPY: 0.36
+
+Test losowego przesunięcia: te same sygnały w złym momencie, 500 prób
+bot 1.34, losowe: mediana 0.94, 95. centyl 1.16, p = 0.010; obsunięcie płytsze niż u bota: 0%
+
+## Tylko sześć rynków tradycyjnych
+bot, całość                        CAGR    +4.1%  Sharpe  0.42  DD   -9.5%  zmienność    6%  ekspoz.  59%  transakcji/rok  353
+rywal, całość                      CAGR    +5.0%  Sharpe  0.47  DD  -23.5%  zmienność    8%  ekspoz.  58%  transakcji/rok    2
+bot, 2007-2016                     CAGR    +3.5%  Sharpe  0.44  DD   -9.5%  zmienność    7%  ekspoz.  57%  transakcji/rok  351
+rywal, 2007-2016                   CAGR    +3.4%  Sharpe  0.35  DD  -23.5%  zmienność    9%  ekspoz.  60%  transakcji/rok    2
+bot, 2017-2026                     CAGR    +4.8%  Sharpe  0.40  DD   -8.0%  zmienność    6%  ekspoz.  60%  transakcji/rok  357
+rywal, 2017-2026                   CAGR    +6.3%  Sharpe  0.58  DD  -14.5%  zmienność    7%  ekspoz.  60%  transakcji/rok    1
+bot, koszt 0,15%                   CAGR    +2.5%  Sharpe  0.17  DD  -12.1%  zmienność    6%  ekspoz.  59%  transakcji/rok  353
+rywal, koszt 0,15%                 CAGR    +5.0%  Sharpe  0.47  DD  -23.5%  zmienność    8%  ekspoz.  58%  transakcji/rok    2
+bot, sesję później                 CAGR    +4.2%  Sharpe  0.43  DD   -9.8%  zmienność    6%  ekspoz.  59%  transakcji/rok  353
+rywal, sesję później               CAGR    +5.0%  Sharpe  0.47  DD  -23.5%  zmienność    8%  ekspoz.  58%  transakcji/rok    2
+bot, po podatku                    CAGR    +3.1%  Sharpe  0.27  DD   -9.7%  zmienność    6%  ekspoz.  59%  transakcji/rok  353
+rywal, po podatku                  CAGR    +4.2%  Sharpe  0.42  DD  -24.1%  zmienność    8%  ekspoz.  58%  transakcji/rok    2
+
+## Osiem rynków, krypto od 2014
+bot, całość                        CAGR   +10.3%  Sharpe  0.96  DD  -15.3%  zmienność    9%  ekspoz.  56%  transakcji/rok  393
+rywal, całość                      CAGR   +11.0%  Sharpe  0.89  DD  -23.1%  zmienność   11%  ekspoz.  54%  transakcji/rok    8
+bot, 2007-2016                     CAGR    +4.8%  Sharpe  0.59  DD   -9.4%  zmienność    7%  ekspoz.  57%  transakcji/rok  368
+rywal, 2007-2016                   CAGR    +4.7%  Sharpe  0.49  DD  -23.1%  zmienność    9%  ekspoz.  57%  transakcji/rok    5
+bot, 2017-2026                     CAGR   +16.0%  Sharpe  1.24  DD  -15.3%  zmienność   10%  ekspoz.  56%  transakcji/rok  418
+rywal, 2017-2026                   CAGR   +17.3%  Sharpe  1.17  DD  -22.3%  zmienność   12%  ekspoz.  53%  transakcji/rok   10
+bot, koszt 0,15%                   CAGR    +8.7%  Sharpe  0.79  DD  -16.5%  zmienność    9%  ekspoz.  56%  transakcji/rok  393
+rywal, koszt 0,15%                 CAGR   +10.8%  Sharpe  0.87  DD  -23.1%  zmienność   11%  ekspoz.  54%  transakcji/rok    8
+bot, sesję później                 CAGR   +10.3%  Sharpe  0.95  DD  -15.4%  zmienność    9%  ekspoz.  56%  transakcji/rok  393
+rywal, sesję później               CAGR   +10.9%  Sharpe  0.88  DD  -23.1%  zmienność   11%  ekspoz.  54%  transakcji/rok    8
+bot, po podatku                    CAGR    +7.8%  Sharpe  0.67  DD  -22.5%  zmienność   10%  ekspoz.  56%  transakcji/rok  393
+rywal, po podatku                  CAGR    +9.1%  Sharpe  0.74  DD  -26.0%  zmienność   11%  ekspoz.  55%  transakcji/rok    7
+
+## Osiem rynków, krypto od 2018
+bot, całość                        CAGR    +6.5%  Sharpe  0.61  DD  -15.3%  zmienność    8%  ekspoz.  57%  transakcji/rok  385
+rywal, całość                      CAGR    +6.7%  Sharpe  0.54  DD  -22.8%  zmienność   10%  ekspoz.  56%  transakcji/rok    5
+bot, 2007-2016                     CAGR    +3.4%  Sharpe  0.43  DD   -9.5%  zmienność    7%  ekspoz.  57%  transakcji/rok  354
+rywal, 2007-2016                   CAGR    +3.4%  Sharpe  0.36  DD  -22.8%  zmienność    8%  ekspoz.  57%  transakcji/rok    4
+bot, 2017-2026                     CAGR    +9.7%  Sharpe  0.76  DD  -15.3%  zmienność   10%  ekspoz.  56%  transakcji/rok  416
+rywal, 2017-2026                   CAGR   +10.1%  Sharpe  0.68  DD  -21.7%  zmienność   11%  ekspoz.  56%  transakcji/rok    8
+bot, koszt 0,15%                   CAGR    +4.9%  Sharpe  0.42  DD  -17.0%  zmienność    8%  ekspoz.  57%  transakcji/rok  385
+rywal, koszt 0,15%                 CAGR    +6.7%  Sharpe  0.54  DD  -22.8%  zmienność   10%  ekspoz.  56%  transakcji/rok    5
+bot, sesję później                 CAGR    +6.4%  Sharpe  0.60  DD  -15.4%  zmienność    8%  ekspoz.  57%  transakcji/rok  386
+rywal, sesję później               CAGR    +6.5%  Sharpe  0.52  DD  -22.9%  zmienność   10%  ekspoz.  56%  transakcji/rok    5
+bot, po podatku                    CAGR    +4.9%  Sharpe  0.42  DD  -22.5%  zmienność    9%  ekspoz.  57%  transakcji/rok  385
+rywal, po podatku                  CAGR    +5.6%  Sharpe  0.47  DD  -22.9%  zmienność   10%  ekspoz.  56%  transakcji/rok    5
+
+## ANEKS: osiem rynków, decyzja raz w miesiącu
+bot, całość                        CAGR   +15.8%  Sharpe  1.28  DD  -17.4%  zmienność   11%  ekspoz.  57%  transakcji/rok   57
+rywal, całość                      CAGR   +15.4%  Sharpe  1.16  DD  -22.9%  zmienność   12%  ekspoz.  55%  transakcji/rok   10
+bot, 2007-2016                     CAGR   +15.2%  Sharpe  1.40  DD  -13.3%  zmienność   10%  ekspoz.  58%  transakcji/rok   55
+rywal, 2007-2016                   CAGR   +13.9%  Sharpe  1.19  DD  -22.9%  zmienność   11%  ekspoz.  56%  transakcji/rok   10
+bot, 2017-2026                     CAGR   +16.3%  Sharpe  1.16  DD  -17.4%  zmienność   11%  ekspoz.  56%  transakcji/rok   59
+rywal, 2017-2026                   CAGR   +17.1%  Sharpe  1.13  DD  -22.8%  zmienność   12%  ekspoz.  54%  transakcji/rok   10
+bot, koszt 0,15%                   CAGR   +15.5%  Sharpe  1.25  DD  -17.7%  zmienność   11%  ekspoz.  57%  transakcji/rok   57
+rywal, koszt 0,15%                 CAGR   +15.4%  Sharpe  1.15  DD  -22.9%  zmienność   12%  ekspoz.  55%  transakcji/rok   10
+bot, sesję później                 CAGR   +16.0%  Sharpe  1.30  DD  -17.3%  zmienność   11%  ekspoz.  57%  transakcji/rok   57
+rywal, sesję później               CAGR   +15.5%  Sharpe  1.16  DD  -22.9%  zmienność   12%  ekspoz.  55%  transakcji/rok   10
+bot, po podatku                    CAGR   +12.0%  Sharpe  0.90  DD  -25.7%  zmienność   12%  ekspoz.  57%  transakcji/rok   57
+rywal, po podatku                  CAGR   +13.0%  Sharpe  0.96  DD  -26.4%  zmienność   12%  ekspoz.  56%  transakcji/rok   10
+
+## ANEKS: raz w miesiącu, krypto od 2014
+bot, całość                        CAGR   +10.1%  Sharpe  0.87  DD  -17.4%  zmienność   10%  ekspoz.  57%  transakcji/rok   56
+rywal, całość                      CAGR   +10.8%  Sharpe  0.86  DD  -23.0%  zmienność   11%  ekspoz.  55%  transakcji/rok    8
+bot, 2007-2016                     CAGR    +4.0%  Sharpe  0.46  DD  -14.3%  zmienność    8%  ekspoz.  59%  transakcji/rok   53
+rywal, 2007-2016                   CAGR    +5.0%  Sharpe  0.50  DD  -23.0%  zmienność    9%  ekspoz.  58%  transakcji/rok    6
+bot, 2017-2026                     CAGR   +16.3%  Sharpe  1.16  DD  -17.4%  zmienność   11%  ekspoz.  56%  transakcji/rok   59
+rywal, 2017-2026                   CAGR   +17.3%  Sharpe  1.14  DD  -22.9%  zmienność   12%  ekspoz.  54%  transakcji/rok   10
+bot, koszt 0,15%                   CAGR    +9.7%  Sharpe  0.84  DD  -17.7%  zmienność   10%  ekspoz.  57%  transakcji/rok   56
+rywal, koszt 0,15%                 CAGR   +10.8%  Sharpe  0.86  DD  -23.0%  zmienność   11%  ekspoz.  55%  transakcji/rok    8
+bot, sesję później                 CAGR    +9.8%  Sharpe  0.85  DD  -17.3%  zmienność   10%  ekspoz.  57%  transakcji/rok   56
+rywal, sesję później               CAGR   +10.9%  Sharpe  0.87  DD  -23.0%  zmienność   11%  ekspoz.  55%  transakcji/rok    8
+bot, po podatku                    CAGR    +7.7%  Sharpe  0.63  DD  -25.7%  zmienność   10%  ekspoz.  58%  transakcji/rok   56
+rywal, po podatku                  CAGR    +9.4%  Sharpe  0.75  DD  -26.7%  zmienność   11%  ekspoz.  57%  transakcji/rok    8
+
+## ANEKS: raz w miesiącu, krypto od 2018
+bot, całość                        CAGR    +6.4%  Sharpe  0.58  DD  -17.4%  zmienność    9%  ekspoz.  58%  transakcji/rok   54
+rywal, całość                      CAGR    +6.8%  Sharpe  0.54  DD  -23.3%  zmienność   10%  ekspoz.  58%  transakcji/rok    6
+bot, 2007-2016                     CAGR    +3.2%  Sharpe  0.39  DD  -11.6%  zmienność    7%  ekspoz.  59%  transakcji/rok   50
+rywal, 2007-2016                   CAGR    +3.4%  Sharpe  0.36  DD  -23.3%  zmienność    9%  ekspoz.  58%  transakcji/rok    4
+bot, 2017-2026                     CAGR    +9.8%  Sharpe  0.73  DD  -17.4%  zmienność   10%  ekspoz.  57%  transakcji/rok   58
+rywal, 2017-2026                   CAGR   +10.3%  Sharpe  0.69  DD  -22.4%  zmienność   12%  ekspoz.  57%  transakcji/rok    8
+bot, koszt 0,15%                   CAGR    +6.1%  Sharpe  0.54  DD  -17.7%  zmienność    9%  ekspoz.  58%  transakcji/rok   54
+rywal, koszt 0,15%                 CAGR    +6.7%  Sharpe  0.53  DD  -23.3%  zmienność   10%  ekspoz.  58%  transakcji/rok    6
+bot, sesję później                 CAGR    +6.2%  Sharpe  0.55  DD  -17.3%  zmienność    9%  ekspoz.  58%  transakcji/rok   54
+rywal, sesję później               CAGR    +6.5%  Sharpe  0.51  DD  -23.7%  zmienność   10%  ekspoz.  58%  transakcji/rok    5
+bot, po podatku                    CAGR    +5.0%  Sharpe  0.41  DD  -25.7%  zmienność    9%  ekspoz.  58%  transakcji/rok   54
+rywal, po podatku                  CAGR    +5.8%  Sharpe  0.48  DD  -23.3%  zmienność   10%  ekspoz.  58%  transakcji/rok    6
+
+## ANEKS: raz w miesiącu, sześć rynków tradycyjnych
+bot, całość                        CAGR    +4.4%  Sharpe  0.45  DD  -11.6%  zmienność    7%  ekspoz.  60%  transakcji/rok   47
+rywal, całość                      CAGR    +5.0%  Sharpe  0.47  DD  -24.0%  zmienność    8%  ekspoz.  59%  transakcji/rok    2
+bot, 2007-2016                     CAGR    +3.2%  Sharpe  0.39  DD  -11.6%  zmienność    7%  ekspoz.  59%  transakcji/rok   48
+rywal, 2007-2016                   CAGR    +3.4%  Sharpe  0.35  DD  -24.0%  zmienność    9%  ekspoz.  60%  transakcji/rok    2
+bot, 2017-2026                     CAGR    +5.6%  Sharpe  0.52  DD   -9.7%  zmienność    6%  ekspoz.  60%  transakcji/rok   47
+rywal, 2017-2026                   CAGR    +6.5%  Sharpe  0.62  DD  -13.6%  zmienność    6%  ekspoz.  60%  transakcji/rok    2
+bot, koszt 0,15%                   CAGR    +4.1%  Sharpe  0.40  DD  -12.3%  zmienność    7%  ekspoz.  60%  transakcji/rok   47
+rywal, koszt 0,15%                 CAGR    +5.0%  Sharpe  0.47  DD  -23.9%  zmienność    8%  ekspoz.  59%  transakcji/rok    2
+bot, sesję później                 CAGR    +4.4%  Sharpe  0.45  DD  -11.3%  zmienność    7%  ekspoz.  60%  transakcji/rok   48
+rywal, sesję później               CAGR    +5.0%  Sharpe  0.47  DD  -24.0%  zmienność    8%  ekspoz.  59%  transakcji/rok    2
+bot, po podatku                    CAGR    +3.4%  Sharpe  0.32  DD  -12.4%  zmienność    7%  ekspoz.  60%  transakcji/rok   47
+rywal, po podatku                  CAGR    +4.2%  Sharpe  0.42  DD  -24.5%  zmienność    8%  ekspoz.  59%  transakcji/rok    2
+
+## ANEKS 2: pięć rynków na żywo, raz w miesiącu, krypto od 2014
+bot, całość                        CAGR   +13.6%  Sharpe  0.87  DD  -25.0%  zmienność   14%  ekspoz.  58%  transakcji/rok   33
+rywal, całość                      CAGR   +14.8%  Sharpe  0.87  DD  -33.5%  zmienność   15%  ekspoz.  57%  transakcji/rok    6
+bot, 2007-2016                     CAGR    +4.6%  Sharpe  0.43  DD  -17.1%  zmienność   10%  ekspoz.  59%  transakcji/rok   29
+rywal, 2007-2016                   CAGR    +5.4%  Sharpe  0.45  DD  -23.6%  zmienność   12%  ekspoz.  59%  transakcji/rok    4
+bot, 2017-2026                     CAGR   +23.2%  Sharpe  1.17  DD  -25.0%  zmienność   17%  ekspoz.  57%  transakcji/rok   37
+rywal, 2017-2026                   CAGR   +24.2%  Sharpe  1.13  DD  -33.7%  zmienność   18%  ekspoz.  56%  transakcji/rok    8
+bot, koszt 0,15%                   CAGR   +13.2%  Sharpe  0.85  DD  -25.2%  zmienność   14%  ekspoz.  58%  transakcji/rok   33
+rywal, koszt 0,15%                 CAGR   +14.8%  Sharpe  0.87  DD  -33.5%  zmienność   15%  ekspoz.  57%  transakcji/rok    6
+bot, sesję później                 CAGR   +13.2%  Sharpe  0.86  DD  -25.0%  zmienność   14%  ekspoz.  58%  transakcji/rok   33
+rywal, sesję później               CAGR   +14.5%  Sharpe  0.86  DD  -33.4%  zmienność   15%  ekspoz.  57%  transakcji/rok    6
+bot, po podatku                    CAGR   +10.5%  Sharpe  0.66  DD  -34.9%  zmienność   14%  ekspoz.  58%  transakcji/rok   33
+rywal, po podatku                  CAGR   +12.5%  Sharpe  0.75  DD  -36.8%  zmienność   16%  ekspoz.  58%  transakcji/rok    6
+
+## ANEKS 2: pięć rynków na żywo, raz w miesiącu, krypto od 2018
+bot, całość                        CAGR    +7.9%  Sharpe  0.56  DD  -25.0%  zmienność   12%  ekspoz.  59%  transakcji/rok   31
+rywal, całość                      CAGR    +8.4%  Sharpe  0.53  DD  -34.5%  zmienność   14%  ekspoz.  59%  transakcji/rok    4
+bot, 2007-2016                     CAGR    +3.2%  Sharpe  0.32  DD  -14.6%  zmienność    9%  ekspoz.  60%  transakcji/rok   26
+rywal, 2007-2016                   CAGR    +3.7%  Sharpe  0.35  DD  -24.2%  zmienność   10%  ekspoz.  60%  transakcji/rok    2
+bot, 2017-2026                     CAGR   +12.9%  Sharpe  0.72  DD  -25.0%  zmienność   15%  ekspoz.  58%  transakcji/rok   35
+rywal, 2017-2026                   CAGR   +13.2%  Sharpe  0.65  DD  -34.5%  zmienność   17%  ekspoz.  57%  transakcji/rok    7
+bot, koszt 0,15%                   CAGR    +7.6%  Sharpe  0.53  DD  -25.2%  zmienność   12%  ekspoz.  59%  transakcji/rok   31
+rywal, koszt 0,15%                 CAGR    +8.3%  Sharpe  0.52  DD  -34.5%  zmienność   14%  ekspoz.  58%  transakcji/rok    4
+bot, sesję później                 CAGR    +7.7%  Sharpe  0.54  DD  -25.0%  zmienność   12%  ekspoz.  59%  transakcji/rok   31
+rywal, sesję później               CAGR    +8.1%  Sharpe  0.51  DD  -36.6%  zmienność   14%  ekspoz.  58%  transakcji/rok    4
+bot, po podatku                    CAGR    +6.1%  Sharpe  0.41  DD  -34.9%  zmienność   13%  ekspoz.  59%  transakcji/rok   31
+rywal, po podatku                  CAGR    +7.1%  Sharpe  0.46  DD  -34.9%  zmienność   14%  ekspoz.  59%  transakcji/rok    4
+
+## Tylko BTC i ETH, prawdziwe ETF-y i odsetki, 2021-2026
+bot, całość                        CAGR   +17.3%  Sharpe  0.58  DD  -40.0%  zmienność   30%  ekspoz.  45%  transakcji/rok   76
+rywal, całość                      CAGR   +10.5%  Sharpe  0.38  DD  -42.4%  zmienność   28%  ekspoz.  46%  transakcji/rok    1
+bot, koszt 0,15%                   CAGR   +16.3%  Sharpe  0.55  DD  -40.7%  zmienność   30%  ekspoz.  45%  transakcji/rok   76
+rywal, koszt 0,15%                 CAGR   +10.5%  Sharpe  0.38  DD  -42.4%  zmienność   28%  ekspoz.  46%  transakcji/rok    1
+bot, sesję później                 CAGR   +15.4%  Sharpe  0.51  DD  -41.2%  zmienność   31%  ekspoz.  46%  transakcji/rok   77
+rywal, sesję później               CAGR   +10.5%  Sharpe  0.38  DD  -42.4%  zmienność   28%  ekspoz.  46%  transakcji/rok    1
+bot, po podatku                    CAGR   +12.2%  Sharpe  0.42  DD  -47.7%  zmienność   30%  ekspoz.  45%  transakcji/rok   76
+rywal, po podatku                  CAGR   +11.2%  Sharpe  0.41  DD  -44.9%  zmienność   29%  ekspoz.  47%  transakcji/rok    2

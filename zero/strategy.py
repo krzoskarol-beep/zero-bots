@@ -55,3 +55,8 @@ def trend_v1(hist, assets):
 def hold(hist, assets):
     """Kup i trzymaj po równo (punkt odniesienia)."""
     return {a: 1.0 / len(assets) for a in assets}
+
+
+def fixed(assets, exposure):
+    """Stały udział: `exposure` podzielone po równo, reszta w gotówce."""
+    return {a: exposure / len(assets) for a in assets}
