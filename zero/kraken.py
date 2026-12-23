@@ -4,14 +4,19 @@ import time
 import urllib.request
 
 PAIRS = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD", "XRP": "XRPUSD",
-         "ADA": "ADAUSD", "DOT": "DOTUSD", "LINK": "LINKUSD", "LTC": "LTCUSD"}
+         "ADA": "ADAUSD", "DOT": "DOTUSD", "LINK": "LINKUSD", "LTC": "LTCUSD",
+         "SPY": "SPYxUSD", "SCHF": "SCHFxUSD", "GLD": "GLDxUSD"}
+TOKENIZED = {"SPY", "SCHF", "GLD"}
 BASE = "https://api.kraken.com/0/public/"
 
 
-def _get(path, tries=4):
+def _get(method, asset, extra="", tries=4):
+    url = f"{BASE}{method}?pair={PAIRS[asset]}{extra}"
+    if asset in TOKENIZED:
+        url += "&asset_class=tokenized_asset"
     for n in range(tries):
         try:
-            req = urllib.request.Request(BASE + path, headers={"User-Agent": "zero-bots"})
+            req = urllib.request.Request(url, headers={"User-Agent": "zero-bots"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 body = json.load(r)
             if body.get("error"):
@@ -25,11 +30,11 @@ def _get(path, tries=4):
 
 def candles(asset):
     """[(ts, zamknięcie)] wyłącznie zamkniętych świec dziennych."""
-    rows = _get(f"OHLC?pair={PAIRS[asset]}&interval=1440")
+    rows = _get("OHLC", asset, "&interval=1440")
     return [(int(r[0]), float(r[4])) for r in rows[:-1]]
 
 
 def quote(asset):
     """(bid, ask) w tej chwili."""
-    t = _get(f"Ticker?pair={PAIRS[asset]}")
+    t = _get("Ticker", asset)
     return float(t["b"][0]), float(t["a"][0])

@@ -2,20 +2,23 @@ name: Zero Bots
 
 on:
   schedule:
-    - cron: "7 15 * * *"   # 15:07 UTC: giełda w Nowym Jorku otwarta zimą i latem
+    - cron: "7 15 * * *"    # główny przebieg; giełda w Nowym Jorku otwarta zimą i latem
+    - cron: "37 17 * * *"   # dogrywka: nadrabia, gdy pierwszy przebieg się spóźnił lub nie powiódł
   workflow_dispatch:
   push:
-    branches: [main, zero-v2]
+    branches: [main, "zero-v*"]
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
-  group: zero-bots
+  group: zero-bots-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  bot:
+  testy:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,18 +26,50 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pytest==8.3.4 && python -m pytest -q tests
-      - name: Próba na sucho z prawdziwymi danymi Krakena
-        if: github.event_name == 'push'
+      - run: pip install pytest==8.3.4 ruff==0.8.4
+      - run: ruff check --select E9,F zero tests
+      - run: python -m pytest -q tests
+      - name: Próba na sucho z prawdziwymi danymi
         run: python -m zero.paper --dry-run
-      - name: Dzienny przebieg testu na papierze
-        if: github.event_name != 'push'
+
+  dzien:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dzienny przebieg
+        id: bot
         run: |
-          python -m zero.paper
+          set +e
+          python -m zero.paper 2> blad.txt
+          echo "kod=$?" >> "$GITHUB_OUTPUT"
+          cat blad.txt
+      - name: Zapis do repo
+        run: |
           git config user.name "zero-bots"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data paper STATUS.md
+          git add data paper STATUS.md 2>/dev/null || git add data
           git diff --cached --quiet && exit 0
           git commit -m "Dzień testu $(date -u +%F)"
           git pull --rebase
           git push
+      - name: Alarm albo odwołanie alarmu
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KOD: ${{ steps.bot.outputs.kod }}
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          nr=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Zero Bots: problem in:title" --json number --jq '.[0].number // empty')
+          if [ "$KOD" = "0" ] && [ "${{ job.status }}" = "success" ]; then
+            if [ -n "$nr" ]; then gh issue close "$nr" -R "$GITHUB_REPOSITORY" -c "Kolejny przebieg przeszedł bez problemu."; fi
+          elif [ -z "$nr" ]; then
+            { echo "Przebieg wymaga uwagi: $LINK"; echo; echo '```'; tail -n 15 blad.txt; echo '```'; } > opis.txt
+            gh issue create -R "$GITHUB_REPOSITORY" --title "Zero Bots: problem z przebiegiem $(date -u +%F)" --body-file opis.txt
+          fi
+      - name: Wynik
+        run: test "${{ steps.bot.outputs.kod }}" = "0"

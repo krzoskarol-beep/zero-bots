@@ -1,7 +1,6 @@
 """Backtest wielorynkowy: sesje giełdowe, dywidendy, odsetki od gotówki, podatki."""
 from lab import *
-from zero.config import TREND_V2
-from zero.strategy import trend
+from zero.taxes import Taxes
 
 TRAD = ("SPY", "EFA", "IEF", "GLD", "DBC", "VNQ")
 CRYPTO = {"BTC": "IBIT", "ETH": "ETHA"}
@@ -46,39 +45,6 @@ def load(end):
 def cash_rates(end):
     with open(os.path.join(HIST, "DTB3.csv")) as f:
         return fill({day(d): float(v) / 100 for d, v in csv.reader(f)}, end)
-
-
-class Taxes:
-    """FIFO, rozliczenie na koniec roku, strata przechodzi dalej."""
-
-    def __init__(self, short=0.29, long=0.20):
-        self.short, self.long = short, long
-        self.lots, self.gain, self.carry = {}, [0.0, 0.0], 0.0
-
-    def buy(self, a, qty, cost, d):
-        self.lots.setdefault(a, []).append([qty, cost / qty, d])
-
-    def sell(self, a, qty, net, d):
-        price, lots = net / qty, self.lots[a]
-        while qty > 1e-12 and lots:
-            lot = lots[0]
-            q = min(qty, lot[0])
-            self.gain[d - lot[2] > 365] += q * (price - lot[1])
-            lot[0] -= q
-            qty -= q
-            if lot[0] <= 1e-12:
-                lots.pop(0)
-
-    def settle(self):
-        s, l = self.gain
-        s += self.carry
-        if s < 0:
-            l, s = l + s, 0.0
-        if l < 0:
-            s, l = s + l, 0.0
-        self.carry = min(0.0, s) + min(0.0, l)
-        self.gain = [0.0, 0.0]
-        return max(0.0, s) * self.short + max(0.0, l) * self.long
 
 
 def simulate(value, sessions, tgt, start, end, band, slip=0.0005, lag=1, rates=None, tax=False):

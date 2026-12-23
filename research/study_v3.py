@@ -11,8 +11,7 @@ MID = day("2017-01-01")
 
 def monthly(T):
     """Cele z ostatniego dnia przed pierwszą sesją miesiąca obowiązują do następnego miesiąca."""
-    out, cur, prev = {}, {}, None
-    first = {}
+    out, first = {}, {}
     for d in SES:
         first.setdefault(iso(d)[:7], d - 1)
     marks = set(first.values())
@@ -83,4 +82,7 @@ if __name__ == "__main__":
     study("ANEKS: raz w miesiącu, krypto od 2014", ALL, crypto_from=day("2014-01-01"), month=True)
     study("ANEKS: raz w miesiącu, krypto od 2018", ALL, crypto_from=day("2018-01-01"), month=True)
     study("ANEKS: raz w miesiącu, sześć rynków tradycyjnych", TRAD, month=True)
+    five = ("SPY", "EFA", "GLD", "BTC", "ETH")
+    study("ANEKS 2: pięć rynków na żywo, raz w miesiącu, krypto od 2014", five, crypto_from=day("2014-01-01"), month=True)
+    study("ANEKS 2: pięć rynków na żywo, raz w miesiącu, krypto od 2018", five, crypto_from=day("2018-01-01"), month=True)
     study("Tylko BTC i ETH, prawdziwe ETF-y i odsetki, 2021-2026", tuple(CRYPTO), day("2021-01-01"))
