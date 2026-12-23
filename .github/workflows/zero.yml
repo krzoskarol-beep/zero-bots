@@ -1,0 +1,40 @@
+name: Zero Bots
+
+on:
+  schedule:
+    - cron: "7 15 * * *"   # 15:07 UTC: giełda w Nowym Jorku otwarta zimą i latem
+  workflow_dispatch:
+  push:
+    branches: [main, zero-v2]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zero-bots
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest==8.3.4 && python -m pytest -q tests
+      - name: Próba na sucho z prawdziwymi danymi Krakena
+        if: github.event_name == 'push'
+        run: python -m zero.paper --dry-run
+      - name: Dzienny przebieg testu na papierze
+        if: github.event_name != 'push'
+        run: |
+          python -m zero.paper
+          git config user.name "zero-bots"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data paper STATUS.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Dzień testu $(date -u +%F)"
+          git pull --rebase
+          git push

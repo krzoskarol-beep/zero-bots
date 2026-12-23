@@ -1,0 +1,52 @@
+
+## 2016-2020 (okres wyboru)
+v2, Kraken taker 0,80%             CAGR   +89.2%  Sharpe  1.94  DD  -42.7%  zmienność   36%  ekspoz.  42%  transakcji/rok   62
+  stałe 42%                        CAGR   +70.9%  Sharpe  1.70  DD  -53.8%  zmienność   35%  ekspoz.  42%  transakcji/rok   14
+   różnica Sharpe +0.24, 90% przedział -0.21..+0.67, P(>0) 80%
+v2, Kraken maker 0,40%             CAGR   +97.0%  Sharpe  2.05  DD  -40.6%  zmienność   36%  ekspoz.  42%  transakcji/rok   62
+  stałe 42%                        CAGR   +71.6%  Sharpe  1.71  DD  -53.7%  zmienność   35%  ekspoz.  42%  transakcji/rok   14
+   różnica Sharpe +0.34, 90% przedział -0.11..+0.77, P(>0) 90%
+v2, ETF u brokera bez prowizji     CAGR  +100.8%  Sharpe  2.09  DD  -42.8%  zmienność   37%  ekspoz.  42%  transakcji/rok   53
+  stałe 42%                        CAGR   +70.0%  Sharpe  1.69  DD  -53.3%  zmienność   35%  ekspoz.  42%  transakcji/rok   12
+   różnica Sharpe +0.40, 90% przedział -0.02..+0.83, P(>0) 94%
+kup i trzymaj, ETF                 CAGR  +148.4%  Sharpe  1.46  DD  -91.5%  zmienność   91%  ekspoz. 100%  transakcji/rok    0
+
+## 2021-2026 (okres kontrolny)
+v2, Kraken taker 0,80%             CAGR    +7.1%  Sharpe  0.38  DD  -47.1%  zmienność   30%  ekspoz.  45%  transakcji/rok   94
+  stałe 45%                        CAGR   +11.3%  Sharpe  0.52  DD  -44.8%  zmienność   28%  ekspoz.  45%  transakcji/rok    7
+   różnica Sharpe -0.14, 90% przedział -0.55..+0.29, P(>0) 29%
+v2, Kraken maker 0,40%             CAGR   +14.2%  Sharpe  0.59  DD  -43.7%  zmienność   30%  ekspoz.  45%  transakcji/rok   94
+  stałe 45%                        CAGR   +11.4%  Sharpe  0.52  DD  -44.7%  zmienność   28%  ekspoz.  45%  transakcji/rok    7
+   różnica Sharpe +0.07, 90% przedział -0.32..+0.48, P(>0) 59%
+v2, ETF u brokera bez prowizji     CAGR   +18.9%  Sharpe  0.73  DD  -40.2%  zmienność   30%  ekspoz.  45%  transakcji/rok   78
+  stałe 45%                        CAGR   +11.2%  Sharpe  0.52  DD  -44.7%  zmienność   28%  ekspoz.  45%  transakcji/rok    6
+   różnica Sharpe +0.21, 90% przedział -0.20..+0.62, P(>0) 78%
+kup i trzymaj, ETF                 CAGR   +10.8%  Sharpe  0.49  DD  -77.5%  zmienność   66%  ekspoz. 100%  transakcji/rok    0
+
+## Czy wyczucie momentu działa szerzej? Każda moneta osobno, 2021-2026, koszt 0,05%
+VTC   trend  0.72  stała ekspozycja  0.24  różnica +0.48
+ADA   trend  0.96  stała ekspozycja  0.53  różnica +0.43
+NEO   trend  0.55  stała ekspozycja  0.20  różnica +0.35
+XEM   trend -0.02  stała ekspozycja -0.35  różnica +0.33
+ALGO  trend  0.59  stała ekspozycja  0.26  różnica +0.33
+EOS   trend  0.13  stała ekspozycja -0.14  różnica +0.28
+DOGE  trend  1.13  stała ekspozycja  0.87  różnica +0.25
+BTG   trend  0.65  stała ekspozycja  0.47  różnica +0.18
+XTZ   trend  0.35  stała ekspozycja  0.18  różnica +0.17
+ETC   trend  0.71  stała ekspozycja  0.59  różnica +0.12
+BNB   trend  1.16  stała ekspozycja  1.04  różnica +0.11
+ETH   trend  0.76  stała ekspozycja  0.65  różnica +0.10
+BSV   trend  0.21  stała ekspozycja  0.12  różnica +0.09
+DCR   trend  0.42  stała ekspozycja  0.32  różnica +0.09
+BTC   trend  0.65  stała ekspozycja  0.59  różnica +0.06
+BCH   trend  0.51  stała ekspozycja  0.45  różnica +0.06
+TRX   trend  1.05  stała ekspozycja  0.99  różnica +0.06
+DGB   trend  0.20  stała ekspozycja  0.18  różnica +0.03
+DASH  trend  0.45  stała ekspozycja  0.44  różnica +0.01
+XLM   trend  0.41  stała ekspozycja  0.46  różnica -0.05
+XRP   trend  0.73  stała ekspozycja  0.79  różnica -0.05
+LTC   trend  0.13  stała ekspozycja  0.23  różnica -0.10
+XMR   trend  0.51  stała ekspozycja  0.64  różnica -0.14
+LINK  trend  0.28  stała ekspozycja  0.42  różnica -0.14
+ZEC   trend  0.81  stała ekspozycja  0.98  różnica -0.18
+trend lepszy w 19 z 25, mediana różnicy +0.09
