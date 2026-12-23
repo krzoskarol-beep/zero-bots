@@ -1,0 +1,8 @@
+name: probe
+on: {push: {branches: [zero-v3]}}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tmp_probe/probe.py
