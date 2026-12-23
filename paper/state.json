@@ -1,0 +1,101 @@
+{
+ "start": "2026-12-23",
+ "last_day": "2026-12-23",
+ "bots": {
+  "koszyk_5": {
+   "start": "2026-12-23",
+   "last_day": "2026-12-23",
+   "month": null,
+   "cash": 10000.0,
+   "units": {},
+   "equity": 10000.0,
+   "after_tax": 10000.0,
+   "targets": {
+    "SPY": 0.12,
+    "SCHF": 0.12,
+    "GLD": 0.12,
+    "BTC": 0.12,
+    "ETH": 0.12
+   },
+   "weights": {}
+  },
+  "trend_5": {
+   "start": "2026-12-23",
+   "last_day": "2026-12-23",
+   "month": null,
+   "cash": 10000.0,
+   "units": {},
+   "equity": 10000.0,
+   "after_tax": 10000.0,
+   "targets": {
+    "SPY": 0.0,
+    "SCHF": 0.0,
+    "GLD": 0.0,
+    "BTC": 0.0,
+    "ETH": 0.0
+   },
+   "weights": {}
+  },
+  "stale_45": {
+   "start": "2026-12-23",
+   "last_day": "2026-12-23",
+   "month": null,
+   "cash": 10000.0,
+   "units": {},
+   "equity": 10000.0,
+   "after_tax": 10000.0,
+   "targets": {
+    "BTC": 0.225,
+    "ETH": 0.225
+   },
+   "weights": {}
+  },
+  "trend_v2_etf": {
+   "start": "2026-12-23",
+   "last_day": "2026-12-23",
+   "month": null,
+   "cash": 10000.0,
+   "units": {},
+   "equity": 10000.0,
+   "after_tax": 10000.0,
+   "targets": {
+    "BTC": 0.0,
+    "ETH": 0.0
+   },
+   "weights": {}
+  },
+  "trend_v2_kraken": {
+   "start": "2026-12-23",
+   "last_day": "2026-12-23",
+   "month": "2026-12",
+   "cash": 10000.0,
+   "units": {},
+   "equity": 10000.0,
+   "after_tax": 10000.0,
+   "targets": {
+    "BTC": 0.0,
+    "ETH": 0.0
+   },
+   "weights": {}
+  },
+  "trzymaj": {
+   "start": "2026-12-23",
+   "last_day": "2026-12-23",
+   "month": null,
+   "cash": 10000.0,
+   "units": {},
+   "equity": 10000.0,
+   "after_tax": 10000.0,
+   "targets": {
+    "BTC": 0.5,
+    "ETH": 0.5
+   },
+   "weights": {}
+  }
+ },
+ "last_run": "2026-12-23T01:03:10+00:00",
+ "last_candle": "2026-12-22",
+ "problems": [
+  "LTC: RuntimeError: Kraken: ['EQuery:Unknown asset pair']"
+ ]
+}
