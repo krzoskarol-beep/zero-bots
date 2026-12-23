@@ -4,7 +4,7 @@ import time
 import urllib.request
 
 PAIRS = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD", "XRP": "XRPUSD",
-         "ADA": "ADAUSD", "DOT": "DOTUSD", "LINK": "LINKUSD", "LTC": "LTCUSD",
+         "ADA": "ADAUSD", "DOT": "DOTUSD", "LINK": "LINKUSD", "LTC": "LTCZEPSUTE",
          "SPY": "SPYxUSD", "SCHF": "SCHFxUSD", "GLD": "GLDxUSD"}
 TOKENIZED = {"SPY", "SCHF", "GLD"}
 BASE = "https://api.kraken.com/0/public/"
