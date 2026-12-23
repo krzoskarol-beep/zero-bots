@@ -34,3 +34,9 @@ Wynik główny spełnił kryteria 1-3, ale nie 4: przy koszcie 0,15% przewaga zn
 **Jedna próba eksploracyjna:** te same reguły, ale decyzja tylko na pierwszej sesji miesiąca, jak w klasycznych opisach podążania za trendem. Innych częstotliwości nie sprawdzamy. To druga próba na tych samych danych, więc jej wynik jest słabszym dowodem niż główny.
 
 **Dodatkowa kontrola dla obu wariantów:** krypto dopiero od 2014 i od 2018 roku, bo zyski BTC z lat 2010-2013 były w praktyce nieosiągalne.
+
+## Aneks 2 (spisany przed policzeniem)
+
+Do testu na żywo potrzebne jest darmowe, oficjalne źródło cen bez klucza. Kraken podaje je dla tokenów SPY, GLD i SCHF (akcje rozwiniętych krajów poza USA) oraz dla BTC i ETH. Dla IEF, DBC i VNQ takiego źródła nie znalazłem.
+
+**Zestaw na żywo:** SPY, SCHF, GLD, BTC, ETH, decyzja raz w miesiącu, próg 0,04 (20% udziału). O składzie zdecydowała dostępność danych, a nie wynik. W historii SCHF zastępuje EFA, który ma dłuższe notowania. Liczymy raz i raportujemy bez względu na wynik. Rywal na żywo ma stałe 60% ekspozycji, czyli po 12% na rynek.
