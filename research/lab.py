@@ -64,20 +64,25 @@ def targets(series, fn, start, end):
     return out
 
 
-def run(series, tgt, start, end, band, fee=FEE, slip=SLIP, lag=1):
-    """Sygnał z zamknięcia dnia d-lag, wykonanie po zamknięciu dnia d."""
+def run(series, tgt, start, end, band, fee=FEE, slip=SLIP, lag=1, once=False, weekdays=False, carry=0.0):
+    """Sygnał z zamknięcia dnia d-lag, wykonanie po zamknięciu dnia d.
+
+    once: kup raz i nie ruszaj; weekdays: handel tylko pon-pt (ETF); carry: roczna opłata funduszu."""
     pf = Portfolio(1.0)
     last, curve, n, fees, turnover, expo = {}, [], 0, 0.0, 0.0, []
     for d in range(start, end + 1):
         for a, s in series.items():
             if d in s:
                 last[a] = s[d]
+        if carry:
+            pf.units = {a: u * (1 - carry / 365) for a, u in pf.units.items()}
         curve.append(pf.equity(last))
         w = {a: x for a, x in tgt.get(d - lag, {}).items() if a in last}
         for a, u in pf.units.items():
             if u and a not in w:
                 w[a] = 0.0
-        tr = pf.rebalance(w, last, band, fee,
+        skip = (once and any(pf.units.values())) or (weekdays and (d + 3) % 7 >= 5)
+        tr = [] if skip else pf.rebalance(w, last, band, fee,
                           buy={a: p * (1 + slip) for a, p in last.items()},
                           sell={a: p * (1 - slip) for a, p in last.items()})
         n += len(tr)

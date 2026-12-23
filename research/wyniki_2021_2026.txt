@@ -1,0 +1,39 @@
+# Okres kontrolny 2021-01-01 .. 2026-12-22, prowizja 0,80% + 0,10%, wykonanie dzień po sygnale
+Trend v2 (zamrożony)               CAGR    +7.1%  Sharpe  0.38  DD  -47.1%  zmienność   30%  ekspoz.  45%  transakcji/rok   94
+Kup i trzymaj BTC+ETH              CAGR   +10.9%  Sharpe  0.49  DD  -77.4%  zmienność   66%  ekspoz. 100%  transakcji/rok    0
+Stałe 45% w BTC+ETH                CAGR   +11.3%  Sharpe  0.52  DD  -44.8%  zmienność   28%  ekspoz.  45%  transakcji/rok    7
+Bot A v1 (7 monet, bez SOL)        CAGR    -4.0%  Sharpe  0.18  DD  -81.5%  zmienność   51%  ekspoz.  64%  transakcji/rok  353
+
+# Rok po roku: v2 / kup i trzymaj / stała ekspozycja
+2021   +73.6%  +233.8%   +76.7%
+2022   -34.2%   -67.4%   -34.5%
+2023   +32.7%  +113.7%   +49.0%
+2024   +25.7%   +65.8%   +36.8%
+2025    -4.9%    -8.6%    +1.5%
+2026   -17.0%   -47.4%   -20.7%
+
+# Koszty i opóźnienie
+prowizja 0.0% opóźnienie 1 d       CAGR   +19.1%  Sharpe  0.73  DD  -41.3%  zmienność   30%  ekspoz.  45%  transakcji/rok   95
+prowizja 0.4% opóźnienie 1 d       CAGR   +12.8%  Sharpe  0.55  DD  -44.4%  zmienność   30%  ekspoz.  45%  transakcji/rok   94
+prowizja 0.8% opóźnienie 0 d       CAGR    +6.7%  Sharpe  0.36  DD  -47.6%  zmienność   30%  ekspoz.  45%  transakcji/rok   89
+prowizja 0.8% opóźnienie 1 d       CAGR    +7.1%  Sharpe  0.38  DD  -47.1%  zmienność   30%  ekspoz.  45%  transakcji/rok   94
+prowizja 0.8% opóźnienie 2 d       CAGR    +6.3%  Sharpe  0.35  DD  -46.1%  zmienność   30%  ekspoz.  45%  transakcji/rok   93
+prowizja 0.8% opóźnienie 3 d       CAGR    -0.5%  Sharpe  0.14  DD  -49.4%  zmienność   30%  ekspoz.  45%  transakcji/rok   95
+prowizja 1.2% opóźnienie 1 d       CAGR    +1.8%  Sharpe  0.21  DD  -52.9%  zmienność   30%  ekspoz.  45%  transakcji/rok   95
+
+# Cała siatka parametrów na okresie kontrolnym
+kup i trzymaj BTC                  CAGR    +8.4%  Sharpe  0.43  DD  -76.7%  zmienność   57%  ekspoz. 100%  transakcji/rok    0
+kup i trzymaj BTC+ETH              CAGR   +10.9%  Sharpe  0.49  DD  -77.4%  zmienność   66%  ekspoz. 100%  transakcji/rok    0
+kup i trzymaj BTC+ETH+XRP+ADA+DO   CAGR    +3.6%  Sharpe  0.42  DD  -82.9%  zmienność   73%  ekspoz. 100%  transakcji/rok    1
+monet 1: Sharpe -0.41..0.09..0.33  CAGR -15%..-1%..6%  lepszy Sharpe niż k&t: 0/36  mniejsze obsunięcie: 33/36
+monet 2: Sharpe -0.20..0.38..0.70  CAGR -10%..7%..22%  lepszy Sharpe niż k&t: 6/36  mniejsze obsunięcie: 34/36
+monet 7: Sharpe 0.00..0.28..0.64  CAGR 0%..4%..19%  lepszy Sharpe niż k&t: 14/36  mniejsze obsunięcie: 36/36
+
+# Bootstrap blokowy (30 dni, 4000 prób): v2 minus porównanie
+Sharpe v2                mediana +0.38  90% przedział -0.37..+1.10  P(>0) 80%
+v2 - kup i trzymaj       mediana -0.13  90% przedział -0.56..+0.34  P(>0) 33%
+v2 - stała ekspozycja    mediana -0.16  90% przedział -0.56..+0.28  P(>0) 28%
+
+# Losowy moment startu, trzymanie 12 i 36 miesięcy
+365 dni: v2 na plusie 42%, k&t 52%; najgorszy v2 -46%, k&t -77%
+1095 dni: v2 na plusie 90%, k&t 85%; najgorszy v2 -23%, k&t -32%
