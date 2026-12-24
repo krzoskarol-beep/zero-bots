@@ -1,4 +1,6 @@
 """STATUS.md i wykres dla ludzi."""
+import datetime as dt
+
 from .config import BOTS, CAPITAL, DUELS
 
 COLORS = {"koszyk_5": "#0b7a75", "trend_5": "#d1762b", "stale_45": "#5b7fd1", "trend_v2_etf": "#7d4fb0",
@@ -31,22 +33,34 @@ def mix(weights):
     return text or "gotówka"
 
 
+def missed(equity):
+    """Ile dni kalendarzowych wypadło między pierwszym a ostatnim przebiegiem."""
+    first, last = (dt.date.fromisoformat(equity[i]["date"]) for i in (0, -1))
+    return (last - first).days + 1 - len(equity)
+
+
+def after(bot):
+    return bot.get("after_tax", bot["equity"])
+
+
 def status(state, equity, trades):
     ran = {n: b for n, b in state["bots"].items() if n in BOTS}
     out = ["# Status testu na papierze", "",
-           f"Start: **{state['start']}** · ostatni przebieg: **{state['last_day']}** · dni: **{len(equity)}**", ""]
+           f"Start: **{state['start']}** · ostatni przebieg: **{state['last_day']}** · dni: **{len(equity)}** · pominięte: **{missed(equity)}**", ""]
     if state.get("problems"):
         out += ["> **Uwaga, część botów jest dziś wstrzymana:** " + "; ".join(state["problems"]), ""]
+    if state.get("note"):
+        out += [f"> Uwaga: {state['note']}.", ""]
     out += ["| Bot | Wynik | Po podatku* | Największy spadek | Kapitał USD | Transakcje | Teraz trzyma |",
             "|---|--:|--:|--:|--:|--:|---|"]
     for name, s in sorted(ran.items(), key=lambda x: -x[1]["equity"]):
         n = sum(t["bot"] == name for t in trades)
-        out.append(f"| {BOTS[name]['opis']} | {pct(s['equity'] / CAPITAL - 1)} | {pct(s['after_tax'] / CAPITAL - 1)} "
+        out.append(f"| {BOTS[name]['opis']} | {pct(s['equity'] / CAPITAL - 1)} | {pct(after(s) / CAPITAL - 1)} "
                    f"| {pct(drawdown(values(equity, name)))} | {usd(s['equity'])} | {n} | {mix(s['weights'])} |")
     out += ["", "## Pojedynki", ""]
     for bot, rival in DUELS:
         if bot in ran and rival in ran:
-            gap = (ran[bot]["after_tax"] - ran[rival]["after_tax"]) / CAPITAL
+            gap = (after(ran[bot]) - after(ran[rival])) / CAPITAL
             dd = [drawdown(values(equity, n)) for n in (bot, rival)]
             out.append(f"- **{BOTS[bot]['opis']}** kontra **{BOTS[rival]['opis']}**: różnica po podatku {pct(gap)}, "
                        f"największy spadek {pct(dd[0])} wobec {pct(dd[1])}.")
