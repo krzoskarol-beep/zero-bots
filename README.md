@@ -53,9 +53,12 @@ Wszystkie wiersze: koszt 0,05% na stronę, wykonanie na następnej sesji, odsetk
 
 ## Jak to działa
 
-- **Codziennie około 15:07 UTC** GitHub Actions pobiera ceny, liczy decyzje i zapisuje wynik. O 17:37 UTC jest dogrywka, gdyby pierwszy przebieg się nie udał.
+- **Raz dziennie** GitHub Actions pobiera ceny, liczy decyzje i zapisuje wynik. W dni sesji dzieje się to po otwarciu giełdy w Nowym Jorku (8:30 rano czasu Chicago).
+- **Próby co pół godziny.** GitHub potrafi spóźnić się z zadaniem o ponad 5 godzin, więc automat próbuje 28 razy na dobę. Pierwsza próba po otwarciu liczy dzień, pozostałe nic nie robią.
+- **Kalendarz giełdy** ze świętami i skróconymi sesjami jest liczony z reguł. Zgadza się z oficjalnym kalendarzem NYSE na lata 2026–2028.
+- **Gdy żadna próba nie trafi w godziny sesji**, dzień i tak zostaje zapisany, ale portfele ETF nie handlują. `STATUS.md` podaje wtedy powód oraz liczbę pominiętych dni.
 - **Ceny:** publiczne API Krakena. SPY, SCHF i GLD to notowania tokenów śledzących te fundusze. W ostatnich miesiącach różniły się od funduszy zwykle o 0,1–0,4%.
-- **Awaria jednego rynku** wstrzymuje tylko portfele, które go używają. Automat otwiera wtedy zgłoszenie w zakładce Issues i sam je zamyka po udanym przebiegu.
+- **Awaria jednego rynku** wstrzymuje tylko portfele, które go używają. Automat otwiera wtedy jedno zgłoszenie w zakładce Issues, próbuje dalej i sam je zamyka po udanym przebiegu.
 - **Kontrola księgowa** po każdym dniu: kapitał może zmienić się w chwili handlu tylko o koszt transakcji. Niezgodność przerywa przebieg bez zapisu.
 - **Backtest i test na papierze** używają tego samego kodu, a test automatyczny pilnuje, żeby dawały ten sam wynik.
 

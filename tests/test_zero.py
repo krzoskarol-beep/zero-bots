@@ -9,7 +9,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from zero import paper  # noqa: E402
+from zero import market, paper  # noqa: E402
 from zero.config import ASSETS, BASKET, BOTS, CAPITAL, CORE, FUNDS, TREND_V2  # noqa: E402
 from zero.portfolio import Portfolio  # noqa: E402
 from zero.strategy import trend  # noqa: E402
@@ -189,10 +189,7 @@ def test_etf_trades_only_in_market_hours(world):
     go(root, api, 60)
     etf = {n for n, b in BOTS.items() if b["venue"] == "etf"}
     times = [dt.datetime.fromisoformat(t["time"]) for t in table(root, "trades.csv") if t["bot"] in etf]
-    assert times and all(paper.market_open(t) for t in times)
-    assert not paper.market_open(dt.datetime(2026, 12, 25, 16, tzinfo=UTC))   # święto
-    assert not paper.market_open(dt.datetime(2026, 12, 26, 16, tzinfo=UTC))   # sobota
-    assert not paper.market_open(dt.datetime(2026, 12, 23, 2, tzinfo=UTC))    # noc
+    assert times and all(market.is_open(t) for t in times)
 
 
 def test_weights_never_use_leverage_or_shorts():
@@ -305,10 +302,61 @@ def test_taxes():
     assert estimate(buy, {"A": 1.0}, {"A": 200.0}, dt.date(2028, 6, 1)) == pytest.approx(20)
 
 
-def test_bot_asks_for_new_holiday_list(world):
+def test_waits_for_the_open_then_runs_once(world):
+    """Spóźnione zadanie z nocy nie może zużyć dnia, zanim giełda się otworzy."""
     root, api = world
-    api.now = dt.datetime(2027, 12, 2, 15, 7, tzinfo=UTC)
-    assert any("świąt" in x for x in paper.step(api.now, root, api)["problems"])
+    before = snapshot(root)
+    for hour, minute in ((3, 47), (9, 17), (14, 29)):
+        api.now = dt.datetime(2026, 12, 23, hour, minute, tzinfo=UTC)
+        assert paper.step(api.now, root, api) == {"waiting": "2026-12-23T14:30+00:00"}
+    assert snapshot(root) == before
+    api.now = dt.datetime(2026, 12, 23, 14, 30, tzinfo=UTC)
+    out = paper.step(api.now, root, api)
+    assert out["bots"]["koszyk_5"]["units"] and not out["note"]
+    after = snapshot(root)
+    for hour in range(15, 24):
+        assert paper.step(api.now.replace(hour=hour), root, api) is None
+    assert snapshot(root) == after
+
+
+def test_run_after_early_close_is_recorded_without_fund_trades(world):
+    root, api = world
+    api.now = dt.datetime(2026, 12, 24, 18, 5, tzinfo=UTC)      # Wigilia: sesja tylko do 18:00 UTC
+    out = paper.step(api.now, root, api)
+    assert not out["bots"]["koszyk_5"]["units"] and out["note"] and not out["problems"]
+    assert out["bots"]["koszyk_5"]["month"] is None             # zakup zostaje na następną sesję
+    api.now = dt.datetime(2026, 12, 28, 15, 0, tzinfo=UTC)
+    out = paper.step(api.now, root, api)
+    assert out["bots"]["koszyk_5"]["units"] and not out["note"]
+    assert "pominięte: **3**" in out["report"]
+
+
+def test_weekend_needs_no_open_market(world):
+    root, api = world
+    api.now = dt.datetime(2026, 12, 26, 9, 17, tzinfo=UTC)
+    out = paper.step(api.now, root, api)
+    assert out["last_day"] == "2026-12-26" and not out["note"]
+
+
+def test_persistent_fault_does_not_rewrite_files(world):
+    """Częste próby przy trwałej awarii nie mogą zasypać repo commitami."""
+    root, api = world
+    good = api.quote
+    api.quote = lambda a: (1.0, 1e6) if a == "LTC" else good(a)
+    paper.step(api.now, root, api)
+    before = snapshot(root)
+    for k in range(1, 4):
+        with pytest.raises(paper.DataError):
+            paper.step(api.now + dt.timedelta(minutes=30 * k), root, api)
+    assert snapshot(root) == before
+
+
+@pytest.mark.parametrize("result, code", [(None, 0), ({"waiting": "x"}, 3), ({"report": "", "problems": []}, 0),
+                                          ({"report": "", "problems": ["LTC"]}, 2)])
+def test_exit_codes(monkeypatch, result, code):
+    monkeypatch.setattr(paper, "step", lambda *a, **k: result)
+    monkeypatch.setattr(sys, "argv", ["paper"])
+    assert paper.main() == code
 
 
 def test_state_from_previous_version_is_accepted(world):
