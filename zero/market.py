@@ -55,7 +55,7 @@ def session(day):
     if day.weekday() >= SAT or day in holidays(day.year):
         return None
     close = dt.time(13) if day in early_closes(day.year) else dt.time(16)
-    return tuple(dt.datetime.combine(day, t, NY).astimezone(dt.timezone.utc) for t in (dt.time(9, 30), close))
+    return tuple(dt.datetime.combine(day, t, NY).astimezone(dt.timezone.utc) for t in (dt.time(12, 59), close))
 
 
 def is_open(now):
