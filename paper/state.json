@@ -118,14 +118,14 @@
   },
   "trend_v1": {
    "start": "2026-12-23",
-   "last_day": "2026-12-23",
+   "last_day": "2026-12-24",
    "month": "2026-12",
    "cash": 9483.455412833959,
    "units": {
     "LTC": 12.128876377525149
    },
-   "equity": 9995.84,
-   "after_tax": 9995.84,
+   "equity": 9997.17,
+   "after_tax": 9997.17,
    "targets": {
     "BTC": 0.0,
     "ETH": 0.0,
@@ -134,17 +134,15 @@
     "ADA": 0.0,
     "DOT": 0.0,
     "LINK": 0.0,
-    "LTC": 0.0512
+    "LTC": 0.0521
    },
    "weights": {
-    "LTC": 0.0513
+    "LTC": 0.0514
    }
   }
  },
- "last_run": "2026-12-24T16:36:40+00:00",
+ "last_run": "2026-12-24T16:38:22+00:00",
  "last_candle": "2026-12-23",
- "problems": [
-  "LTC: RuntimeError: Kraken: ['EQuery:Unknown asset pair']"
- ],
+ "problems": [],
  "note": ""
 }
