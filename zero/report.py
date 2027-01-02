@@ -1,4 +1,6 @@
 """STATUS.md i wykres dla ludzi."""
+import datetime as dt
+
 from .config import BOTS, CAPITAL, DUELS
 
 COLORS = {"koszyk_5": "#0b7a75", "trend_5": "#d1762b", "stale_45": "#5b7fd1", "trend_v2_etf": "#7d4fb0",
@@ -31,6 +33,12 @@ def mix(weights):
     return text or "gotówka"
 
 
+def missed(equity):
+    """Ile dni kalendarzowych wypadło między pierwszym a ostatnim przebiegiem."""
+    first, last = (dt.date.fromisoformat(equity[i]["date"]) for i in (0, -1))
+    return (last - first).days + 1 - len(equity)
+
+
 def after(bot):
     return bot.get("after_tax", bot["equity"])
 
@@ -38,9 +46,11 @@ def after(bot):
 def status(state, equity, trades):
     ran = {n: b for n, b in state["bots"].items() if n in BOTS}
     out = ["# Status testu na papierze", "",
-           f"Start: **{state['start']}** · ostatni przebieg: **{state['last_day']}** · dni: **{len(equity)}**", ""]
+           f"Start: **{state['start']}** · ostatni przebieg: **{state['last_day']}** · dni: **{len(equity)}** · pominięte: **{missed(equity)}**", ""]
     if state.get("problems"):
         out += ["> **Uwaga, część botów jest dziś wstrzymana:** " + "; ".join(state["problems"]), ""]
+    if state.get("note"):
+        out += [f"> Uwaga: {state['note']}.", ""]
     out += ["| Bot | Wynik | Po podatku* | Największy spadek | Kapitał USD | Transakcje | Teraz trzyma |",
             "|---|--:|--:|--:|--:|--:|---|"]
     for name, s in sorted(ran.items(), key=lambda x: -x[1]["equity"]):

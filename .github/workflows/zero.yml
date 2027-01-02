@@ -2,8 +2,9 @@ name: Zero Bots
 
 on:
   schedule:
-    - cron: "7 15 * * *"    # główny przebieg; giełda w Nowym Jorku otwarta zimą i latem
-    - cron: "37 17 * * *"   # dogrywka: nadrabia, gdy pierwszy przebieg się spóźnił lub nie powiódł
+    # GitHub opóźnia zadania nawet o 5-6 godzin i czasem je pomija, dlatego próbujemy co pół
+    # godziny od 9:17 do 22:47 UTC. Bot sam czeka na otwarcie giełdy i liczy każdy dzień tylko raz.
+    - cron: "17,47 9-22 * * *"
   workflow_dispatch:
   push:
     branches: [main, "zero-v*"]
@@ -36,40 +37,52 @@ jobs:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
+      # Zawsze czubek gałęzi. Domyślnie spóźnione zadanie dostałoby repo z chwili zaplanowania
+      # i mogłoby policzyć drugi raz dzień, który jest już zapisany.
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          ref: ${{ github.ref_name }}
       - name: Dzienny przebieg
         id: bot
         run: |
           set +e
-          python -m zero.paper 2> blad.txt
+          python3 -m zero.paper 2> blad.txt
           echo "kod=$?" >> "$GITHUB_OUTPUT"
           cat blad.txt
       - name: Zapis do repo
+        if: steps.bot.outputs.kod == '0' || steps.bot.outputs.kod == '2'
         run: |
           git config user.name "zero-bots"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data paper STATUS.md 2>/dev/null || git add data
+          git add data paper STATUS.md
           git diff --cached --quiet && exit 0
           git commit -m "Dzień testu $(date -u +%F)"
-          git pull --rebase
-          git push
+          for n in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep $((n * 10))
+          done
+          echo "Nie udało się zapisać wyniku w repo." >> blad.txt
+          exit 1
       - name: Alarm albo odwołanie alarmu
-        if: always()
+        if: always() && steps.bot.outputs.kod != '3'
         env:
-          GH_TOKEN: ${{ github.token }}
           KOD: ${{ steps.bot.outputs.kod }}
+          STAN: ${{ job.status }}
           LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          nr=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Zero Bots: problem in:title" --json number --jq '.[0].number // empty')
-          if [ "$KOD" = "0" ] && [ "${{ job.status }}" = "success" ]; then
-            if [ -n "$nr" ]; then gh issue close "$nr" -R "$GITHUB_REPOSITORY" -c "Kolejny przebieg przeszedł bez problemu."; fi
-          elif [ -z "$nr" ]; then
-            { echo "Przebieg wymaga uwagi: $LINK"; echo; echo '```'; tail -n 15 blad.txt; echo '```'; } > opis.txt
+          # Kody: 0 zrobione, 1 błąd, 2 część portfeli wstrzymana, 3 czeka na otwarcie giełdy.
+          nr=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title \
+               --jq '[.[] | select(.title | startswith("Zero Bots: problem"))][0].number // empty')
+          if [ "$KOD" = "0" ] && [ "$STAN" = "success" ]; then
+            [ -z "$nr" ] || gh issue close "$nr" -R "$GITHUB_REPOSITORY" -c "Kolejny przebieg przeszedł bez problemu."
+            exit 0
+          fi
+          echo "::warning::Przebieg wymaga uwagi (kod ${KOD:-brak})"
+          if [ -z "$nr" ]; then
+            { echo "Przebieg wymaga uwagi: $LINK"; echo; echo '```'; tail -n 15 blad.txt; echo '```'
+              echo "Bot próbuje dalej co pół godziny. To zgłoszenie zamknie się samo po udanym przebiegu."; } > opis.txt
             gh issue create -R "$GITHUB_REPOSITORY" --title "Zero Bots: problem z przebiegiem $(date -u +%F)" --body-file opis.txt
           fi
-      - name: Wynik
-        run: test "${{ steps.bot.outputs.kod }}" = "0"

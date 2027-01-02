@@ -11,28 +11,16 @@ import datetime as dt
 import json
 import os
 import sys
-from zoneinfo import ZoneInfo
 
-from . import kraken, report, taxes
+from . import kraken, market, report, taxes
 from .config import (ASSETS, BOTS, CAPITAL, CASH_RATE, ETF_CARRY, ETF_SLIP, KRAKEN_TIERS)
 from .portfolio import Portfolio
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAY = 86400
 TRADE_COLS = ["time", "bot", "asset", "side", "qty", "price", "usd", "fee"]
-# Dni bez sesji na NYSE/Nasdaq. Od grudnia 2027 bot sam upomni się o nową listę.
-HOLIDAYS = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
-            "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
-
-
 class DataError(RuntimeError):
     pass
-
-
-def market_open(now):
-    ny = now.astimezone(ZoneInfo("America/New_York"))
-    return (ny.weekday() < 5 and ny.date().isoformat() not in HOLIDAYS
-            and dt.time(9, 30) <= ny.time() < dt.time(16, 0))
 
 
 def read_closes(path):
@@ -110,7 +98,10 @@ def fetch(root, api, today):
 
 
 def step(now, root=ROOT, api=kraken, dry=False):
-    """Jeden dzień testu. Zwraca nowy stan albo None, gdy wszystko na dziś jest zrobione."""
+    """Jeden dzień testu. Zwraca nowy stan albo None, gdy wszystko na dziś jest zrobione.
+
+    W dniu sesji przebieg przed otwarciem giełdy niczego nie robi i zwraca {"waiting": otwarcie}:
+    inaczej dzień zostałby zużyty, zanim portfele ETF mogą handlować."""
     p = lambda *x: os.path.join(root, *x)
     today, date = int(now.timestamp()) // DAY, now.date().isoformat()
     state = {"start": date, "last_day": None, "bots": {}}
@@ -123,6 +114,9 @@ def step(now, root=ROOT, api=kraken, dry=False):
     todo = [n for n in BOTS if last.get(n) != date]
     if not todo:
         return None
+    hours = market.session(now.date())
+    if hours and now < hours[0] and not dry:
+        return {"waiting": hours[0].isoformat(timespec="minutes")}
 
     closes, quotes, mid, problems = fetch(root, api, today)
     halted = {n: [problems[a] for a in BOTS[n]["assets"] if a in problems] for n in todo}
@@ -153,7 +147,7 @@ def step(now, root=ROOT, api=kraken, dry=False):
         else:
             fee = kraken_fee(trades, name, now)
             buy, sell = {a: q[1] for a, q in quotes.items()}, {a: q[0] for a, q in quotes.items()}
-        waits = ((etf and not market_open(now)) or (bot.get("once") and any(pf.units.values()))
+        waits = ((etf and not market.is_open(now)) or (bot.get("once") and any(pf.units.values()))
                  or (bot.get("monthly") and month == date[:7]))
         before = pf.equity(mid)
         done = [] if waits else pf.rebalance(targets, mid, bot["band"], fee, buy, sell)
@@ -176,8 +170,8 @@ def step(now, root=ROOT, api=kraken, dry=False):
     state["last_run"] = now.isoformat(timespec="seconds")
     state["last_candle"] = dt.datetime.fromtimestamp((today - 1) * DAY, dt.timezone.utc).date().isoformat()
     state["problems"] = sorted({x for v in halted.values() for x in v})
-    if date[:7] >= max(HOLIDAYS)[:7]:
-        state["problems"].append("kończy się lista świąt giełdowych w zero/paper.py")
+    late = hours and now >= hours[1]
+    state["note"] = "przebieg był po zamknięciu giełdy, więc portfele ETF dziś nie handlowały" if late else ""
     text = report.status(state, equity, trades)
 
     # Zapis. Stan na końcu: to on oznacza dzień jako wykonany.
@@ -192,16 +186,26 @@ def step(now, root=ROOT, api=kraken, dry=False):
     return dict(state, report=text)
 
 
+DONE, FAILED, PARTIAL, WAITING = 0, 1, 2, 3      # kody wyjścia; Python sam zwraca 1 przy wyjątku
+
+
 def main():
     ap = argparse.ArgumentParser(description="Dzienny przebieg testu na papierze")
     ap.add_argument("--dry-run", action="store_true", help="policz i pokaż, niczego nie zapisuj")
     args = ap.parse_args()
     out = step(dt.datetime.now(dt.timezone.utc), dry=args.dry_run)
-    print(out["report"] if out else "Wszystko na dziś jest zrobione.")
-    if out and out["problems"]:
+    if out is None:
+        print("Wszystko na dziś jest zrobione.")
+        return DONE
+    if "waiting" in out:
+        print(f"Giełda jeszcze zamknięta, otwarcie {out['waiting']}. Czekam na kolejną próbę.")
+        return WAITING
+    print(out["report"])
+    if out["problems"]:
         print("Część botów wstrzymana:", *out["problems"], sep="\n- ", file=sys.stderr)
-        sys.exit(2)      # wynik jest zapisany, ale automat ma podnieść alarm
+        return PARTIAL       # wynik jest zapisany, ale automat ma podnieść alarm
+    return DONE
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
